@@ -1,0 +1,39 @@
+============================================================
+HNSW vs LSH Performance Analysis Report
+============================================================
+
+HNSW Analysis:
+--------------------
+efSearch= 10: Recall@1=0.8535, QPS=19625.82
+efSearch= 50: Recall@1=0.9793, QPS= 6614.54
+efSearch=100: Recall@1=0.9917, QPS= 3716.63
+efSearch=200: Recall@1=0.9939, QPS= 2040.01
+
+HNSW efSearch Impact:
+- Higher efSearch values generally improve recall but reduce QPS
+- efSearch controls the search width in the graph
+- Trade-off between accuracy and speed
+
+LSH Analysis:
+--------------------
+nbits= 32: Recall@1=0.0077, QPS= 1904.82
+nbits= 64: Recall@1=0.0425, QPS= 2195.63
+nbits=512: Recall@1=0.3272, QPS=  407.60
+nbits=768: Recall@1=0.3982, QPS=  135.37
+
+LSH nbits Impact:
+- Higher nbits generally improve recall but may reduce QPS
+- nbits controls the hash length and collision probability
+- More bits = more precise hashing = better recall
+
+Algorithm Comparison:
+-------------------------
+Best Recall@1: HNSW=0.9939, LSH=0.3982
+Best QPS: HNSW=19625.82, LSH=2195.63
+HNSW achieves higher maximum recall
+HNSW achieves higher maximum QPS
+
+Key Insights:
+- Both algorithms show clear speed-accuracy trade-offs
+- Parameter tuning is crucial for optimal performance
+- Choice depends on application requirements (speed vs accuracy)
